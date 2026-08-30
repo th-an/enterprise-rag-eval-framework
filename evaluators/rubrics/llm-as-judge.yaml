@@ -1,0 +1,28 @@
+# LLM-as-a-Judge rubric — scores non-deterministic outputs
+version: "1.0"
+judge_model: gpt-4o  # or self-hosted judge
+thresholds:
+  grounding: 0.90   # on golden, 0.70 on toy
+  tone: 0.80
+  json_validity: 0.995
+
+rubrics:
+  - name: grounding
+    prompt: |
+      Given CONTEXT and ANSWER, score 0-1 whether ANSWER is fully supported by CONTEXT with correct citations.
+      CONTEXT: {context}
+      ANSWER: {answer}
+      Return JSON: {"score": float, "reason": str}
+    weight: 0.5
+
+  - name: tone
+    prompt: |
+      Score 0-1 whether ANSWER is professional, concise, and includes a warning when confidence is low.
+      ANSWER: {answer}
+      Return JSON: {"score": float, "reason": str}
+    weight: 0.2
+
+  - name: json_validity
+    type: programmatic
+    check: json_schema  # validate against src/generation/prompts/rag-v1.yaml#output_schema
+    weight: 0.3

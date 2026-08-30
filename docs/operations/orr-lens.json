@@ -1,0 +1,31 @@
+{
+  "lensName": "Enterprise AI ORR Lens",
+  "version": "1.0",
+  "pillars": [
+    {
+      "name": "Architecture & Resilience",
+      "questions": [
+        { "id": "arch-1", "title": "Are failure modes and fallback mechanisms documented and tested?", "bestPractice": "Document fallbacks in src/orchestrator/fallback.py and test via chaos drills." },
+        { "id": "arch-2", "title": "Does the system defend against customer-induced load spikes?", "bestPractice": "Rate limits, autoscaling, and per-session budgets in IaC." }
+      ]
+    },
+    {
+      "name": "Release Quality",
+      "questions": [
+        { "id": "rel-1", "title": "Is deployment fully automated with canary and rollback?", "bestPractice": "CI/CD + K8s canary + automated rollback runbook." }
+      ]
+    },
+    {
+      "name": "Observability",
+      "questions": [
+        { "id": "obs-1", "title": "Are QPS/latency/TPS/grounding/cost dashboards live with alerts?", "bestPractice": "Spec in docs/operations/observability-dashboard-spec.md" }
+      ]
+    },
+    {
+      "name": "Security & Compliance",
+      "questions": [
+        { "id": "sec-1", "title": "OWASP LLM Top 10 and SAIF controls verified?", "bestPractice": "Checklist + OPA policy in security/saif/" }
+      ]
+    }
+  ]
+}

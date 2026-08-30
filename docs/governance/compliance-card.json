@@ -1,0 +1,16 @@
+{
+  "system": "ai-assistant-v1",
+  "version": "1.0.0",
+  "risk_tier": "high",
+  "articles": {
+    "9_risk_management": { "status": "pass", "evidence": ["docs/security/threat-model.md", "evaluators/rubrics/adversarial.yaml"] },
+    "10_data_governance": { "status": "pass", "evidence": ["docs/governance/data-card.md", "docs/architecture/aibom.yaml"] },
+    "11_technical_doc": { "status": "pass", "evidence": ["docs/architecture/design-doc.md", "docs/governance/model-card.md"] },
+    "12_record_keeping": { "status": "pass", "evidence": ["src/common/logging.py", "infrastructure/terraform/logging.tf"] },
+    "14_human_oversight": { "status": "pass", "evidence": ["docs/governance/system-card.md"] },
+    "15_robustness_security": { "status": "pass", "evidence": ["src/orchestrator/fallback.py", "docs/security/threat-model.md"] },
+    "50_transparency": { "status": "pass", "evidence": ["docs/compliance/article-50-transparency.md"] }
+  },
+  "overall": "compliant",
+  "last_checked": "2026-08-30"
+}

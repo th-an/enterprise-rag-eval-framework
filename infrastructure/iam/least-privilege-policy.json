@@ -1,0 +1,29 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "VectorDBReadOnly",
+      "Effect": "Allow",
+      "Action": ["rds:DescribeDBInstances", "rds-data:ExecuteStatement"],
+      "Resource": "arn:aws:rds:eu-west-1:*:db:enterprise-ai-assistant-vectordb",
+      "Condition": {
+        "StringEquals": { "aws:RequestedRegion": "eu-west-1" }
+      }
+    },
+    {
+      "Sid": "AuditLogWriteOnly",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject"],
+      "Resource": "arn:aws:s3:::enterprise-ai-assistant-audit-ai-decisions/*"
+    },
+    {
+      "Sid": "NoWildcardDeny",
+      "Effect": "Deny",
+      "Action": "*",
+      "Resource": "*",
+      "Condition": {
+        "StringLike": { "s3:prefix": "*" }
+      }
+    }
+  ]
+}

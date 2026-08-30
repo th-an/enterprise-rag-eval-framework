@@ -1,0 +1,6 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata: { name: ai-orchestrator }
+spec:
+  selector: { matchLabels: { app: ai-orchestrator } }
+  endpoints: [{ port: http, interval: 15s, path: /metrics }]

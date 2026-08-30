@@ -1,0 +1,11 @@
+# Fairness rubric — metrics from Model Card
+metrics:
+  - name: demographic_parity
+    threshold: 0.05  # max difference
+  - name: equalized_odds
+    threshold: 0.05
+  - name: predictive_parity
+    threshold: 0.05
+
+stratify_by: [eng_vs_non_eng, en_vs_non_en]
+dataset: evaluators/datasets/golden.jsonl  # stratified slice

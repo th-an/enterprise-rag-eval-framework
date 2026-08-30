@@ -1,0 +1,32 @@
+# SAIF — Risks
+risks:
+  - id: prompt-injection
+    component: orchestrator
+    owasp: LLM01
+    atlas: AML.T0051
+    severity: high
+    description: Adversarial override of system instructions
+
+  - id: insecure-output
+    component: generation-service
+    owasp: LLM02
+    severity: high
+    description: Unsanitized LLM output to downstream sink
+
+  - id: supply-chain-poison
+    component: data-ingestion
+    owasp: LLM03
+    severity: high
+    description: Compromised foundation model or dataset
+
+  - id: vector-poison
+    component: vector-db
+    owasp: LLM08
+    severity: high
+    description: Persistent injection via poisoned embeddings
+
+  - id: resource-exhaustion
+    component: serving-infra
+    owasp: LLM10
+    severity: medium
+    description: DoS / Denial of Wallet via expensive prompts

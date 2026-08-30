@@ -1,0 +1,44 @@
+# AI System Inventory — Enterprise Governance Registry
+# This inventory is the foundational governance artifact; updated on every asset change.
+inventory_version: "1.0"
+owner: ai-platform-team@enterprise.com
+classification: confidential
+last_reviewed: 2026-08-30
+next_review: 2026-11-30
+
+systems:
+  - id: ai-assistant-v1
+    name: Enterprise Knowledge Assistant
+    risk_tier: high  # per EU AI Act — influences required controls
+    environment: production
+    region: eu-west-1
+    data_classification: internal
+    components:
+      - orchestrator-service
+      - retrieval-service
+      - generation-service
+      - vector-db-pgvector
+    models:
+      - name: gpt-4o
+        role: generation
+        provider: OpenAI
+        version: "2026-05-13"
+        aibom_ref: aibom.yaml#foundation-model
+      - name: text-embedding-3-large
+        role: embedding
+        version: "1.0.0"
+    datasets:
+      - name: internal-kb-snapshot
+        role: grounding
+        version: "2026-08-15"
+        pii: false
+        data_card: docs/governance/data-card.md
+    integrations:
+      - confluence-api
+      - sharepoint-graph-api
+    logging:
+      immutable_store: s3://enterprise-audit/ai-decisions/
+      retention_days: 2555  # 7 years for regulated workloads
+    human_oversight:
+      mode: human-on-the-loop
+      escalation: slack#ai-ops + pagerduty

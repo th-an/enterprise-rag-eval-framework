@@ -1,0 +1,23 @@
+# SAIF — Components (Google Secure AI Framework)
+# Defines stack layers to secure.
+components:
+  - id: data-ingestion
+    layer: input
+    description: Confluence/SharePoint ingestion + PII scrub
+    controls: [input-sanitization, pii-redaction]
+  - id: vector-db
+    layer: storage
+    description: pgvector HNSW index with ACL
+    controls: [access-control, provenance-signing]
+  - id: orchestrator
+    layer: application
+    description: LLM orchestration, guardrails, fallback
+    controls: [prompt-guardrails, output-validation, least-privilege]
+  - id: generation-service
+    layer: model
+    description: LLM inference + prompt templates
+    controls: [output-sanitization, rate-limiting]
+  - id: serving-infra
+    layer: infrastructure
+    description: K8s, API gateway, logging
+    controls: [immutable-logging, monitoring, human-oversight-ui]

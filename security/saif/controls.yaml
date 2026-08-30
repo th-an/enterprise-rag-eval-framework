@@ -1,0 +1,49 @@
+# SAIF — Controls (mapped to components/risks)
+controls:
+  - id: input-sanitization
+    type: preventive
+    description: Segregate external content, strip injection markers
+    enforcement: CI + runtime
+    artifact: src/orchestrator/guardrails.py
+
+  - id: prompt-guardrails
+    type: preventive
+    description: Programmatic system prompt + injection detection
+    enforcement: runtime (policy-as-code)
+    artifact: security/saif/policy.rego
+
+  - id: output-validation
+    type: preventive
+    description: JSON schema + grounding score threshold
+    enforcement: runtime
+    artifact: src/generation/verifier.py
+
+  - id: output-sanitization
+    type: preventive
+    description: HTML encoding, parameterization at sinks
+    enforcement: CI (SAST) + runtime
+    artifact: src/common/sanitize.py
+
+  - id: access-control
+    type: preventive
+    description: Vector DB row-level ACL, IAM least-privilege
+    enforcement: IaC (terraform)
+    artifact: infrastructure/iam/least-privilege-policy.json
+
+  - id: provenance-signing
+    type: detective
+    description: PQC signatures on AIBOM, hash per chunk
+    enforcement: CI (signature verify)
+    artifact: docs/architecture/aibom.yaml
+
+  - id: immutable-logging
+    type: detective
+    description: One structured event per AI decision (Art 12)
+    enforcement: runtime
+    artifact: src/common/logging.py
+
+  - id: monitoring
+    type: detective
+    description: QPS, latency, TPS, grounding, cost, drift
+    enforcement: runtime (alerts)
+    artifact: docs/operations/observability-dashboard-spec.md

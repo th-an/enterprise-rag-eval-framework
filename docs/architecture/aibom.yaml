@@ -1,0 +1,73 @@
+# AI Bill of Materials (AIBOM) — Cryptographically Verifiable Provenance
+# Standard: CycloneDX ML-BOM / SPDX AI + PQC signatures
+# Each artifact pinned, hashed, and PQC-signed for supply-chain integrity.
+# Sign with:  python scripts/sign_aibom.py --scheme dilithium3 --key $PQC_PRIVKEY
+aibom_version: "1.0.0"
+project: enterprise-ai-assistant
+created: 2026-08-30
+spec: cyclonedx-ml-bom-v1.5
+
+components:
+  - type: foundation-model
+    name: gpt-4o  # or llama-3-70b
+    provider: OpenAI  # or self-hosted
+    version: "2026-05-13"
+    uri: https://api.openai.com/v1
+    hash: sha256:REPLACE_WITH_MODEL_HASH
+    provenance: provider-attestation
+    pqc_signature:
+      scheme: dilithium3
+      public_key_ref: pqc/keys/foundation-model-pub.pem
+      signature: REPLACE_WITH_PQC_SIG
+
+  - type: embedding-model
+    name: text-embedding-3-large
+    version: "1.0.0"
+    hash: sha256:REPLACE_WITH_HASH
+    pqc_signature:
+      scheme: dilithium3
+      signature: REPLACE_WITH_PQC_SIG
+
+  - type: dataset
+    name: internal-kb-snapshot
+    version: "2026-08-15"
+    source: s3://enterprise-kb/snapshots/2026-08-15/
+    hash: sha256:REPLACE_WITH_DATASET_HASH
+    data_card: docs/governance/data-card.md
+    pqc_signature:
+      scheme: dilithium3
+      signature: REPLACE_WITH_PQC_SIG
+
+  - type: vector-database
+    name: pgvector
+    version: "0.7.0"
+    hash: sha256:REPLACE_WITH_HASH
+
+  - type: library
+    name: langchain
+    version: "0.2.5"
+    hash: sha256:REPLACE_WITH_HASH
+    source: pypi
+
+  - type: library
+    name: pgvector-python
+    version: "0.3.2"
+    hash: sha256:REPLACE_WITH_HASH
+
+  - type: prompt-template
+    name: rag-answer-v1
+    version: "1.0.0"
+    path: src/generation/prompts/rag-v1.yaml
+    hash: sha256:REPLACE_WITH_HASH
+    pqc_signature:
+      scheme: dilithium3
+      signature: REPLACE_WITH_PQC_SIG
+
+verification:
+  policy: all-foundation-and-data-artifacts-require-pqc
+  allowed_schemes: [dilithium3, falcon-512]
+  key_rotation_days: 90
+  notes: >
+    PQC signatures ensure provenance remains trustworthy beyond advent of
+    cryptographically relevant quantum computers — required for models with
+    multi-year service life in regulated domains.
